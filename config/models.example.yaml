@@ -1,0 +1,79 @@
+# AI Models Configuration Example
+# Copy this file to config/models.yaml and fill in your API keys
+
+models:
+  # OpenAI API Configuration
+  openai:
+    enabled: true
+    api_key: "sk-xxxxxxxxxxxxxxxxxxxx"
+    api_base: "https://api.openai.com/v1"
+    model_name: "gpt-3.5-turbo"  # or gpt-4
+    temperature: 0.7
+    max_tokens: 2000
+    timeout: 30
+
+  # Anthropic Claude Configuration
+  claude:
+    enabled: false
+    api_key: "sk-ant-xxxxxxxxxxxxxxxxxxxx"
+    model_name: "claude-3-opus-20240229"
+    temperature: 0.8
+    max_tokens: 2000
+
+  # Google Gemini Configuration
+  gemini:
+    enabled: false
+    api_key: "AIzaxxxxxxxxxxxxxxxxxxxxxxxxx"
+    model_name: "gemini-pro"
+    temperature: 0.7
+    max_tokens: 2000
+
+  # Xiaomi MIMO Configuration
+  mimo:
+    enabled: false
+    api_key: "your-mimo-api-key"
+    api_secret: "your-mimo-api-secret"  # if required
+    api_base: "https://api.mimo.xiaomi.com/v1"  # Update with actual endpoint
+    model_name: "mimo-large"
+    temperature: 0.7
+    max_tokens: 2000
+    timeout: 30
+
+# Default model to use
+default_model: "openai"
+
+# Generation settings
+generation:
+  # Default words per chapter
+  default_words: 1000
+  
+  # Retry attempts for failed API calls
+  max_retries: 3
+  
+  # Timeout for API calls (seconds)
+  api_timeout: 30
+  
+  # Cache responses
+  use_cache: true
+  cache_ttl: 3600  # 1 hour
+
+# Storage settings
+storage:
+  # Database type: sqlite, postgresql, mysql
+  db_type: "sqlite"
+  
+  # Database connection string
+  db_url: "sqlite:///novels.db"
+  
+  # Export directory
+  export_dir: "./exports"
+  
+  # Backup directory
+  backup_dir: "./backups"
+
+# Logging settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/novel_writer.log"
+  max_size_mb: 10
+  backup_count: 5
